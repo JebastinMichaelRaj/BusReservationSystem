@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1444 >>
+stream
+BT /F1 9 Tf 13 TL 50 790 Td
+(======================================================================) Tj T*
+(                           BUS E-TICKET) Tj T*
+(======================================================================) Tj T*
+(Ticket ID    : BRS-20261205-JK9B9GF47Q) Tj T*
+(Status       : CONFIRMED) Tj T*
+(Booked on    : Sat 05 Dec 2026, 06:45) Tj T*
+(----------------------------------------------------------------------) Tj T*
+(From         : Bengaluru) Tj T*
+(To           : Chennai) Tj T*
+(Departure    : Sun 06 Dec 2026, 06:00) Tj T*
+(Arrival      : Sun 06 Dec 2026, 12:00) Tj T*
+(Bus          : Southern Express [AC_SEATER]) Tj T*
+(Registration : KA01AB1234) Tj T*
+(----------------------------------------------------------------------) Tj T*
+(Seat Passenger                    Age Gender Status              Fare) Tj T*
+(11   Priya Sharma                  29 FEMALE BOOKED            682.50) Tj T*
+(12   Rahul Sharma                  32 MALE   BOOKED            682.50) Tj T*
+(----------------------------------------------------------------------) Tj T*
+(Total paid   : INR 1365.00 \(including tax\)) Tj T*
+(Contact      : Priya Sharma | 9876543210) Tj T*
+(Email        : priya@example.com) Tj T*
+(----------------------------------------------------------------------) Tj T*
+(Please arrive 15 minutes before departure with a photo ID.) Tj T*
+(======================================================================) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1831
+%%EOF

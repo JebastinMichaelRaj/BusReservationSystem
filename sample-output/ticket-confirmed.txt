@@ -1,0 +1,24 @@
+======================================================================
+                           BUS E-TICKET
+======================================================================
+Ticket ID    : BRS-20261205-JK9B9GF47Q
+Status       : CONFIRMED
+Booked on    : Sat 05 Dec 2026, 06:45
+----------------------------------------------------------------------
+From         : Bengaluru
+To           : Chennai
+Departure    : Sun 06 Dec 2026, 06:00
+Arrival      : Sun 06 Dec 2026, 12:00
+Bus          : Southern Express [AC_SEATER]
+Registration : KA01AB1234
+----------------------------------------------------------------------
+Seat Passenger                    Age Gender Status              Fare
+11   Priya Sharma                  29 FEMALE BOOKED            682.50
+12   Rahul Sharma                  32 MALE   BOOKED            682.50
+----------------------------------------------------------------------
+Total paid   : INR 1365.00 (including tax)
+Contact      : Priya Sharma | 9876543210
+Email        : priya@example.com
+----------------------------------------------------------------------
+Please arrive 15 minutes before departure with a photo ID.
+======================================================================

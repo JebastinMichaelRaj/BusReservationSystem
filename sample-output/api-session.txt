@@ -1,0 +1,88 @@
+Captured from the running application (seed data, admin password set for the demo run).
+Long responses are cut off after 600 characters. Admin calls after the 401 were sent with valid credentials.
+
+$ GET /api/trips?from=Bengaluru&to=Chennai&date=2026-12-07 
+HTTP 200
+[{"id":7,"busId":1,"busName":"Southern Express","registrationNo":"KA01AB1234","busType":"AC_SEATER","totalSeats":40,"routeId":1,"source":"Bengaluru","destination":"Chennai","departureTime":"2026-12-07T06:00:00","arrivalTime":"2026-12-07T12:00:00","fare":650.00,"status":"SCHEDULED","bookedSeats":0,"availableSeats":40},{"id":10,"busId":2,"busName":"Coromandel Rider","registrationNo":"TN09CD5678","busType":"SEATER","totalSeats":44,"routeId":1,"source":"Bengaluru","destination":"Chennai","departureTime":"2026-12-07T16:30:00","arrivalTime":"2026-12-07T22:30:00","fare":480.00,"status":"SCHEDULED","b
+
+$ POST /api/bookings {"scheduleId":7,"contactName":"Meera Iyer","email":"meera@example.com","phone":"9811112222","passengers":[{"seatNo":5,"name":"Meera Iyer","age":27,"gender":"FEMALE"}]}
+HTTP 200
+{"booking":{"id":3,"ticketId":"BRS-20261205-W5S9P4RQB2","scheduleId":7,"contactName":"Meera Iyer","email":"meera@example.com","phone":"9811112222","totalAmount":682.50,"refundAmount":0.00,"status":"CONFIRMED","bookedAt":"2026-12-05T06:46:04","seats":[{"id":4,"seatNo":5,"passengerName":"Meera Iyer","age":27,"gender":"FEMALE","baseFare":650.00,"tax":32.50,"refundAmount":0.00,"status":"BOOKED","cancelledAt":null}]},"trip":{"id":7,"busId":1,"busName":"Southern Express","registrationNo":"KA01AB1234","busType":"AC_SEATER","totalSeats":40,"routeId":1,"source":"Bengaluru","destination":"Chennai","depa
+
+$ POST /api/bookings {"scheduleId":7,"contactName":"Meera Iyer","email":"meera@example.com","phone":"9811112222","passengers":[{"seatNo":5,"name":"Meera Iyer","age":27,"gender":"FEMALE"}]}
+HTTP 409
+{"error":"Seat 5 is already booked"}
+
+$ POST /api/bookings {"scheduleId":7,"contactName":"Meera Iyer","email":"not-an-email","phone":"9811112222","passengers":[{"seatNo":5,"name":"Meera Iyer","age":27,"gender":"FEMALE"}]}
+HTTP 400
+{"error":"Enter a valid email address"}
+
+$ GET /api/bookings/BRS-20261205-W5S9P4RQB2/refund-quote?email=meera@example.com 
+HTTP 200
+{"seats":[5],"paid":682.50,"refundPercent":75,"refundAmount":511.88,"cancellationCharge":170.62}
+
+$ POST /api/bookings/BRS-20261205-W5S9P4RQB2/cancel {"email":"meera@example.com"}
+HTTP 200
+{"seats":[5],"paid":682.50,"refundPercent":75,"refundAmount":511.88,"cancellationCharge":170.62}
+
+$ POST /api/bookings/BRS-20261205-W5S9P4RQB2/cancel {"email":"meera@example.com"}
+HTTP 409
+{"error":"This booking is already cancelled"}
+
+$ GET /api/bookings/BRS-20261205-W5S9P4RQB2?email=wrong@example.com 
+HTTP 404
+{"error":"No booking matches that ticket ID and email"}
+
+$ GET /api/admin/dashboard 
+HTTP 401
+{"error":"Wrong or missing admin credentials"}
+
+$ POST /api/admin/schedules {"busId":1,"routeId":1,"departureTime":"2026-12-07T07:00","fare":500}
+HTTP 409
+{"error":"Bus is already running trip #7 during that time"}
+
+$ POST /api/admin/schedules {"busId":1,"routeId":5,"departureTime":"2026-12-07T23:00","fare":500}
+HTTP 409
+{"error":"Needs at least 360 minutes between this and trip #8 (bus must be repositioned to another city)"}
+
+$ POST /api/admin/schedules {"busId":1,"routeId":1,"departureTime":"2020-01-01T07:00","fare":500}
+HTTP 400
+{"error":"Departure must be in the future"}
+
+$ POST /api/admin/buses {"registrationNo":"KA01AB1234","name":"Copy","type":"SEATER","totalSeats":40}
+HTTP 409
+{"error":"A bus with that registration number already exists"}
+
+$ POST /api/admin/schedules/7/cancel {}
+HTTP 200
+{"totalRefunded":0,"bookingsCancelled":0}
+
+--- malformed inputs
+$ POST /api/bookings {bad
+HTTP 400
+{"error":"Invalid JSON, unknown field or wrong value type in request body"}
+
+$ POST /api/bookings {"scheduleId":1.5}
+HTTP 400
+{"error":"Invalid JSON, unknown field or wrong value type in request body"}
+
+$ POST /api/bookings null
+HTTP 400
+{"error":"Request body is required"}
+
+$ GET /api/trips?from=Bengaluru&to=Chennai&date=junk 
+HTTP 400
+{"error":"date must be a date like 2026-12-31"}
+
+$ GET /api/trips/99999999999999999999 
+HTTP 400
+{"error":"Invalid id"}
+
+$ DELETE /api/admin/routes/999 
+HTTP 404
+{"error":"Route not found"}
+
+$ POST /api/admin/schedules {"busId":1,"routeId":1,"departureTime":"+999999999-12-31T23:00","fare":5}
+HTTP 400
+{"error":"Departure can be at most 180 days ahead"}
+

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BusGo - Reservation System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>BusGo</h1>
+  <nav class="main-nav">
+    <button type="button" data-view="search" class="active">Book a trip</button>
+    <button type="button" data-view="manage">My bookings</button>
+    <button type="button" data-view="admin">Admin</button>
+  </nav>
+</header>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<main>
+  <section id="view-search">
+    <form id="search-form" class="card row">
+      <label>From <select name="from" required></select></label>
+      <button type="button" id="swap" title="Swap cities" aria-label="Swap cities">&#8646;</button>
+      <label>To <select name="to" required></select></label>
+      <label>Date <input type="date" name="date" required></label>
+      <button type="submit" class="primary">Search buses</button>
+    </form>
+    <div id="filters" class="row" hidden>
+      <label>Bus type
+        <select id="filter-type">
+          <option value="">All</option>
+          <option value="SEATER">SEATER</option>
+          <option value="AC_SEATER">AC SEATER</option>
+          <option value="SLEEPER">SLEEPER</option>
+          <option value="AC_SLEEPER">AC SLEEPER</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="time">Departure time</option>
+          <option value="price">Lowest fare</option>
+          <option value="seats">Most seats free</option>
+        </select>
+      </label>
+    </div>
+    <div id="results"></div>
+    <div id="booking-panel" class="card" hidden>
+      <h2 id="trip-title"></h2>
+      <div class="columns">
+        <div>
+          <p class="legend"><span class="swatch"></span>Free <span class="swatch chosen"></span>Selected
+            <span class="swatch taken"></span>Booked</p>
+          <div id="seat-map"></div>
+          <p class="muted">Seat availability refreshes every 4 seconds.</p>
+        </div>
+        <form id="booking-form">
+          <div id="passengers"></div>
+          <fieldset>
+            <legend>Contact</legend>
+            <label>Name <input name="contactName" required maxlength="60"></label>
+            <label>Email <input name="email" type="email" required maxlength="120"></label>
+            <label>Phone <input name="phone" required maxlength="20" inputmode="tel"></label>
+          </fieldset>
+          <p id="fare-summary" class="total"></p>
+          <button type="submit" class="primary">Confirm booking</button>
+        </form>
+      </div>
+    </div>
+    <div id="confirmation"></div>
+  </section>
+
+  <section id="view-manage" hidden>
+    <div class="columns">
+      <form id="ticket-form" class="card">
+        <h2>Find a ticket</h2>
+        <label>Ticket ID <input name="ticketId" required maxlength="24"></label>
+        <label>Contact email <input name="email" type="email" required></label>
+        <button type="submit" class="primary">Show ticket</button>
+      </form>
+      <form id="history-form" class="card">
+        <h2>All my bookings</h2>
+        <label>Contact email <input name="email" type="email" required></label>
+        <label>Contact phone <input name="phone" required></label>
+        <button type="submit" class="primary">List bookings</button>
+      </form>
+    </div>
+    <div id="history"></div>
+    <div id="ticket-view"></div>
+  </section>
+
+  <section id="view-admin" hidden>
+    <form id="login-form" class="card narrow">
+      <h2>Admin login</h2>
+      <label>Username <input name="username" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="primary">Sign in</button>
+    </form>
+    <div id="admin-area" hidden>
+      <nav class="sub">
+        <button type="button" data-tab="dashboard" class="active">Dashboard</button>
+        <button type="button" data-tab="schedules">Schedules</button>
+        <button type="button" data-tab="buses">Buses</button>
+        <button type="button" data-tab="routes">Routes</button>
+        <button type="button" id="logout">Sign out</button>
+      </nav>
+      <div id="admin-content"></div>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
